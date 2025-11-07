@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "title": "Classic White Shirt",
+    "price": 29.99,
+    "image": "/public/images/placeholder.jpg",
+    "desc": "A crisp white shirt for everyday wear."
+  },
+  {
+    "id": 2,
+    "title": "Blue Denim Jeans",
+    "price": 49.99,
+    "image": "/public/images/placeholder.jpg",
+    "desc": "Comfortable slim-fit jeans."
+  },
+  {
+    "id": 3,
+    "title": "Running Sneakers",
+    "price": 79.99,
+    "image": "/public/images/placeholder.jpg",
+    "desc": "Lightweight sneakers for running."
+  }
+]

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Product — MyShop</title>
+  <link rel="stylesheet" href="/public/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1 class="logo"><a href="/">MyShop</a></h1>
+      <nav class="nav">
+        <a href="/">Home</a>
+        <a href="/products">Products</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main">
+    <a class="back" href="/products">← Back to products</a>
+    <section id="product-detail" class="product-detail"></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">© MyShop — 2025</div>
+  </footer>
+
+  <script>
+    const id = window.location.pathname.split('/').pop();
+    fetch('/data/products.json')
+      .then(r => r.json())
+      .then(products => {
+        const p = products.find(x => String(x.id) === String(id));
+        const container = document.getElementById('product-detail');
+        if (!p) {
+          container.innerHTML = '<p>Product not found.</p>';
+          return;
+        }
+        container.innerHTML = `
+          <div class="product-detail-inner">
+            <img src="${p.image}" alt="${p.title}" class="product-image" />
+            <div class="product-meta">
+              <h2>${p.title}</h2>
+              <p class="price">$${p.price.toFixed(2)}</p>
+              <p class="desc">${p.desc}</p>
+              <button class="btn">Add to cart</button>
+            </div>
+          </div>
+        `;
+      })
+      .catch(err => {
+        document.getElementById('product-detail').innerText = 'Unable to load product.';
+        console.error(err);
+      });
+  </script>
+</body>
+</html>
